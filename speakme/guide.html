@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpeakMe guide</title>
+<meta name="description" content="How to get SpeakMe, sign in your watch, and everything you can say and do with it.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SpeakMe">
+<meta property="og:title" content="SpeakMe guide">
+<meta property="og:description" content="Get SpeakMe, sign in your watch, and everything you can say and do.">
+<meta property="og:url" content="https://peterchabs.github.io/speakme/guide.html">
+<meta property="og:image" content="https://peterchabs.github.io/speakme/images/social-preview.png?v=2">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peterchabs.github.io/speakme/images/social-preview.png?v=2">
+<style>
+  /* The SpeakMe app's own colors (Palette.java), so this page looks like the app. */
+  :root {
+    --bg: #ffffff; --card: #f7fafc; --text: #1b1f24; --muted: #46515c; --line: #e4ebf1;
+    --accent: #00aff0; --accent-press: #0398d8; --accent-text: #ffffff; --badge: #eaf6fd;
+    --ok: #2e7d32; --bad: #c62828;
+    --field-text: #262626; --field-hint: #9aa7b0; --field-edge: #c5d3dc; --field-top: #e3ebf0; --field-mid: #f7fafc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a;
+      --badge: #0f2a38; --ok: #66bb6a; --bad: #ef5350;
+      --field-text: #f1f4f7; --field-hint: #7d8894; --field-edge: #3a444f; --field-top: #151a1f; --field-mid: #1b2127;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a;
+    --badge: #0f2a38; --ok: #66bb6a; --bad: #ef5350;
+    --field-text: #f1f4f7; --field-hint: #7d8894; --field-edge: #3a444f; --field-top: #151a1f; --field-mid: #1b2127;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 14px;
+    opacity: 0; transform: translateY(10px);
+    animation: rise .42s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .card:nth-of-type(2) { animation-delay: .07s; }
+  .card:nth-of-type(3) { animation-delay: .14s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  h2 { font-size: 18px; margin: 0 0 6px; }
+  p, li { color: var(--text); margin: 0 0 10px; }
+  ul { padding-left: 20px; margin: 0 0 6px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  a { color: var(--accent); }
+
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
+         display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .btn { display: inline-block; margin-top: 6px; padding: 12px 18px; border-radius: 14px; background: var(--accent);
+         color: var(--accent-text); text-decoration: none; font-weight: 600; }
+  .btn:active { background: var(--accent-press); }
+
+  main { max-width: 640px; }
+  h2 { font-size: 20px; margin: 4px 0 10px; }
+  h3 { font-size: 17px; margin: 16px 0 6px; }
+  ol { padding-left: 22px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .shots { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 8px; scroll-snap-type: x mandatory; }
+  .shots img { flex: none; width: 160px; height: auto; border-radius: 16px; scroll-snap-align: start; }
+  nav.toc a { display: inline-block; margin: 0 12px 6px 0; }
+  .card { opacity: 1; transform: none; animation: none; }
+  code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>SpeakMe guide</h1>
+<p class="lead">Send GroupMe messages from your Galaxy Watch, or any Wear OS watch, just by talking. It sends from your own GroupMe account, to your own groups and people, with whatever words you say.</p>
+
+<nav class="toc card">
+<a href="#need">What you need</a><a href="#get">Get it</a><a href="#signin">Sign in</a><a href="#use">Use it</a><a href="#say">Things to say</a><a href="#more">Everything else</a><a href="#settings">Settings</a><a href="#help">Not working?</a><a href="#safe">Is it safe?</a>
+</nav>
+
+<section class="card" id="need">
+<h2>What you need</h2>
+<ul>
+<li>A <b>Galaxy Watch 4 or newer</b>, or any watch with Wear OS 3 or newer.</li>
+<li>An <b>Android phone</b> (Android 8 or newer). The phone app signs your watch in to GroupMe. iPhones can't be used to sign in.</li>
+<li>Your GroupMe account.</li>
+</ul>
+<p class="muted">No computer needed. Everything installs from Google Play.</p>
+</section>
+
+<section class="card" id="get">
+<h2>1. Get SpeakMe</h2>
+<p>SpeakMe is in testing on Google Play. It's free.</p>
+<ol>
+<li><a href="https://groups.google.com/g/speakme-testers">Join the testers group</a> with the Google account you use on your phone.</li>
+<li>On your Android phone, open <a href="https://play.google.com/apps/testing/io.github.peterchabs.voiceme">the testing page</a> and tap <b>Become a tester</b>.</li>
+<li>Open <a href="https://play.google.com/store/apps/details?id=io.github.peterchabs.voiceme">SpeakMe on Google Play</a> and tap <b>Install</b>. Tap the arrow next to Install to put it on your watch as well. (Or open the Play Store on your watch and install it from the apps on your phone.)</li>
+</ol>
+<p class="muted">The Play link only works once you've become a tester. Please stay in for 2 weeks: Google needs at least 12 testers for 14 days before SpeakMe can go public.</p>
+</section>
+
+<section class="card" id="signin">
+<h2>2. Sign in your watch</h2>
+<div class="shots"><img src="images/guide-phone-sign-in.png" alt="The SpeakMe phone app's sign-in screen" loading="lazy"><img src="images/guide-phone-code.png" alt="Typing the watch's code into the phone app" loading="lazy"></div>
+<ol>
+<li>On your phone, open <b>SpeakMe</b> and tap <b>Sign in with GroupMe</b>. GroupMe's own sign-in page opens inside the app.</li>
+<li>Sign in with your phone number or email and password, and the code GroupMe texts you if it asks. Use Microsoft, Google or Apple to sign in to GroupMe? Tap the line at the top of the sign-in screen first.</li>
+<li>Tap <b>Allow</b> when GroupMe asks if SpeakMe can connect. The app says <b>Signed in as</b> your name.</li>
+<li>Open <b>SpeakMe</b> on your watch. It shows a QR code and a 10-character code like <code>K7Q2M-9XAPZ</code>.</li>
+<li>Point your phone's camera at the QR code and tap the link, then tap <b>Open SpeakMe</b>. Or tap <b>Sign in a watch</b> in the phone app and type the code.</li>
+<li>Tap <b>Send to watch</b>. Within a few seconds your watch says <b>Hi</b> to you by name.</li>
+</ol>
+<p class="muted">Your sign-in is locked with your watch's code before it leaves your phone, and only your watch can unlock it. You can sign in more than one watch this way.</p>
+</section>
+
+<section class="card" id="use">
+<h2>3. Use it</h2>
+<div class="shots"><img src="images/guide-1-talk.png" alt="Listening on the chat list" loading="lazy"></div>
+<p><img src="images/watch-send-flow.png" alt="Listening, then the countdown to cancel, then sent" style="width:100%;height:auto"></p>
+<ol>
+<li>Say <b>"Hey Google, open SpeakMe"</b> to your watch, or tap the app. It opens on your chats and starts listening. (If you set a default group, it opens that chat instead.)</li>
+<li>The first time only, it asks to use the microphone. Tap <b>Allow</b>.</li>
+<li>Say your message and who it's for, the way you'd say it to a person:
+<ul><li><b>"Tell Family I'm picking up pizza"</b></li><li><b>"I'm picking up pizza, tell Family"</b></li><li><b>"Family, I'm picking up pizza"</b></li></ul></li>
+<li>It shows who it's going to and your words, then counts down before sending. Keep talking and it adds to the message. Tap <b>Cancel</b> to stop it, or <b>Send now</b> if you're in a hurry.</li>
+<li>A check and a buzz mean it's sent.</li>
+</ol>
+<p>Didn't name anyone? Your words wait at the bottom of the chat list: tap the chat they're for.</p>
+<p class="muted">"Hey Google" doesn't work? Many Galaxy Watches come set to Bixby: try <b>"Hi Bixby, open SpeakMe"</b>, or set a button: <b>Settings &gt; Advanced features &gt; Customize keys &gt; Double press &gt; SpeakMe</b>.</p>
+</section>
+
+<section class="card" id="say">
+<h2>Things you can say</h2>
+<table>
+<tr><th>Say</th><th>What happens</th></tr>
+<tr><td><b>"Tell Weekend Crew running late"</b></td><td>Sends to that group. Name it first, last, or in the middle.</td></tr>
+<tr><td><b>"DM Jordan saying call me"</b></td><td>Sends Jordan a direct message.</td></tr>
+<tr><td><b>"Reply saying I've got 4"</b></td><td>Replies to the newest message someone sent you, quoting it.</td></tr>
+<tr><td><b>"Like that"</b></td><td>Hearts the newest message someone sent you.</td></tr>
+<tr><td><b>"picking up pizza"</b> (just the message)</td><td>Goes to your default group, if you set one.</td></tr>
+</table>
+<p class="muted">Every one shows the countdown first, with who it's going to, so you can cancel. You only need part of a group's name: "Crew" finds "Weekend Crew". If two groups match, or it can't find the name, it asks and sends nothing. It never guesses.</p>
+</section>
+
+<section class="card" id="more">
+<h2>Everything else it does</h2>
+<div class="shots"><img src="images/guide-2-chats.png" alt="Chats on the watch" loading="lazy"><img src="images/guide-3-reactions.png" alt="Reactions in a chat" loading="lazy"></div>
+<ul>
+<li><b>Chats:</b> every group and direct message, newest first, with new-message counts that stay in sync with GroupMe on your phone. A chat opens where you left off.</li>
+<li><b>Talk in a chat:</b> tap the mic in any chat and talk. Your words type into a bubble as you speak.</li>
+<li><b>Live:</b> see when someone is typing, and in a direct message when they've read what you sent.</li>
+<li><b>Reply:</b> hold a message and talk. It goes out as a GroupMe reply to that message.</li>
+<li><b>React:</b> double-tap a message for emoji, including GroupMe's own emoji. Tap the mic in the picker and say an emoji's name, like "thumbs up". Hold an emoji to see its name.</li>
+<li><b>Members and group info:</b> swipe left from a group chat, or tap the group's picture, for its details and members. Tap someone for their profile. Hold people and tap <b>Tag and speak</b> to tag them.</li>
+<li><b>Photos, videos and events:</b> swipe left again for the group's gallery and upcoming events. Pinch to zoom photos; videos play on the watch.</li>
+<li><b>Notifications:</b> new messages pop up with who sent them. Reply right from the notification.</li>
+</ul>
+</section>
+
+<section class="card" id="settings">
+<h2>Settings</h2>
+<div class="shots"><img src="images/guide-4-settings.png" alt="Settings on the watch" loading="lazy"></div>
+<p>Pull down from the top of the chat list.</p>
+<ul>
+<li><b>Default group:</b> SpeakMe opens that chat, and a message without a name goes there. A name it can't find never falls back to it.</li>
+<li><b>Auto listen:</b> start listening as soon as SpeakMe opens.</li>
+<li><b>Auto send:</b> send when the countdown ends. Turn it off to send with a <b>Send</b> button instead.</li>
+<li><b>Send after:</b> how long the countdown lasts, 2 to 7 seconds.</li>
+<li><b>Photos, Notifications, Sounds, Quote replies:</b> turn each on or off.</li>
+<li><b>Status:</b> Available, Idle or Invisible, the same as in GroupMe.</li>
+<li><b>Theme:</b> light or dark.</li>
+</ul>
+<p class="muted">To switch accounts or sign out, use Settings.</p>
+</section>
+
+<section class="card" id="help">
+<h2>Something not working?</h2>
+<table>
+<tr><th>What happens</th><th>What to do</th></tr>
+<tr><td>The Play link says the app isn't available</td><td>Join the testers group and tap <b>Become a tester</b> first (step 1), with the same Google account as your phone. It can take a few minutes.</td></tr>
+<tr><td>SpeakMe isn't on the watch</td><td>Open the Play Store on your watch and install SpeakMe from the apps on your phone, or use the arrow next to Install on your phone.</td></tr>
+<tr><td>The watch has an older version</td><td>Open the Play Store on your watch, find SpeakMe and tap <b>Update</b>.</td></tr>
+<tr><td><b>Open SpeakMe</b> on the website doesn't open the app</td><td>The phone app isn't installed yet. Install it from Google Play (step 1), then try again.</td></tr>
+<tr><td>The watch says <b>That code expired</b></td><td>Codes last 10 minutes. Tap <b>Get a new code</b> and scan again.</td></tr>
+<tr><td><b>GroupMe signed you out</b></td><td>Tap <b>Sign in again</b> and redo step 2.</td></tr>
+<tr><td>The watch says <b>SpeakMe now uses GroupMe's own sign-in</b></td><td>It was signed in an older way that can't send direct messages. Redo step 2 once. Your settings are kept.</td></tr>
+<tr><td>It can't find your group</td><td>Say more of the group's name, a little slower.</td></tr>
+<tr><td><b>I didn't catch that</b></td><td>Speak a little closer, or tap <b>Type it</b> and type what you'd say. Typing works the same as talking.</td></tr>
+</table>
+<p class="muted">Your watch needs internet: through your phone, Wi-Fi or LTE. Questions or feedback: <a href="https://github.com/peterchabs/peterchabs.github.io/issues">open an issue</a>.</p>
+</section>
+
+<section class="card" id="safe">
+<h2>Is it safe? Where does my information go?</h2>
+<ul>
+<li><b>There is no SpeakMe server.</b> Nobody behind SpeakMe sees your sign-in, groups or messages.</li>
+<li><b>Your messages</b> go straight between your watch and GroupMe.</li>
+<li><b>Your voice</b> is turned into text by your watch's own speech service. Only the text is sent, and only to GroupMe.</li>
+<li><b>Your password</b> goes only to GroupMe (or Microsoft, Google or Apple if you use them). You sign in on GroupMe's own page.</li>
+<li><b>Your sign-in</b> is kept only inside the app on your devices. Signing out deletes it.</li>
+<li><b>Signing in a watch</b> passes the sign-in through a free relay (<a href="https://ntfy.sh">ntfy.sh</a>), locked with the watch's code. The relay can't unlock it, and the code expires after 10 minutes.</li>
+</ul>
+<p class="muted">Full details: <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>.</p>
+</section>
+
+<p class="muted" style="text-align:center"><b>Not affiliated with GroupMe or Microsoft.</b> SpeakMe is an independent, free app. GroupMe is a trademark of Microsoft.<br><a href="./">SpeakMe home</a> &middot; <a href="test.html">Join the test</a></p>
+</main>
+</body>
+</html>

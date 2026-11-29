@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Connect your watch</title>
-<meta name="description" content="Sign your SpeakMe watch app in to your GroupMe account.">
+<title>SpeakMe</title>
+<meta name="description" content="Send GroupMe messages from your Galaxy Watch, just by talking. Free. Join the test on Google Play.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SpeakMe">
@@ -104,42 +104,65 @@
   .fine { font-size: 13px; color: var(--muted); text-align: center; margin-top: 22px; }
   .fine a { color: inherit; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; } .done path { stroke-dashoffset: 0; } }
+  .hero { text-align: center; margin-bottom: 18px; }
+  .hero img { width: 200px; height: auto; border-radius: 22px; margin-top: 4px; }
+  main { display: flex; flex-direction: column; }
+  /* without a watch code the page leads with what SpeakMe is and how to get it */
+  body.nocode #signin { order: 3; }
+  body.nocode #get { order: 1; }
+  body.nocode .hero { order: 0; }
+  body:not(.nocode) .hero img { display: none; }
+  .fine { order: 9; }
+  section.card:not(#signin):not(#get) { order: 4; }
+  #get p { margin-bottom: 10px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Sign in your watch</h1>
-  <p class="lead">SpeakMe signs in on your Android phone with GroupMe's own sign-in, then sends it to your watch.</p>
+  <header class="hero">
+    <h1>SpeakMe</h1>
+    <p class="lead">Send GroupMe messages from your Galaxy Watch, just by talking. Free, for Wear OS watches with an Android phone.</p>
+    <img src="images/guide-1-talk.png" alt="SpeakMe on a watch, listening on the chat list" width="270" height="480">
+  </header>
 
-  <section class="card">
-    <div class="step"><span class="num">1</span> The code on your watch</div>
+  <section class="card" id="signin">
+    <div class="step"><span class="num">&#10003;</span> Sign in your watch</div>
+    <p class="hint" style="margin-top:0">Your watch showed a code? Enter it here, or scan the watch's QR code with your phone's camera and it fills in.</p>
     <input id="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" maxlength="11" aria-label="Code from your watch">
-    <p class="hint">If you scanned the code on your watch, this is already filled in.</p>
-  </section>
-
-  <section class="card">
-    <div class="step"><span class="num">2</span> Get the SpeakMe phone app</div>
-    <p class="hint" style="margin-top:0">Already have it? Skip to step 3.</p>
-    <a id="get" class="btn wide ghost" href="https://github.com/peterchabs/peterchabs.github.io/releases/latest/download/SpeakMe-phone.apk">Download for Android</a>
-    <p class="hint">Open the downloaded file to install it. Your phone may ask you to allow installs from your browser first.</p>
-  </section>
-
-  <section class="card">
-    <div class="step"><span class="num">3</span> Sign in and send it to your watch</div>
-    <button id="open" class="wide" type="button">Open SpeakMe</button>
-    <p class="hint">Sign in with GroupMe the way you always do (Google, Microsoft, Apple, email or phone), then tap <b>Send to watch</b>. Your watch says hi to you by name a few seconds later.</p>
+    <button id="open" class="wide" type="button" style="margin-top:12px">Open SpeakMe</button>
+    <p class="hint">The SpeakMe phone app opens with your watch's code. Tap <b>Sign in with GroupMe</b>: GroupMe's own sign-in page opens inside the app. Use your phone number or email and password, or tap the line at the top to use Microsoft, Google or Apple. Then tap <b>Send to watch</b>. Your watch says hi to you by name a few seconds later.</p>
+    <p class="hint">Don't have the phone app yet? Do the three steps to get SpeakMe first.</p>
     <div id="status" role="status" aria-live="polite"></div>
   </section>
 
-  <p class="fine"><b>Needs an Android phone.</b> SpeakMe's sign-in runs in its phone app, which isn't available for iPhone.</p>
-  <p class="fine"><b>Not affiliated with GroupMe or Microsoft.</b> SpeakMe is an independent, open-source project.
-    Your sign-in goes from the phone app to your watch locked with the watch's code, so only that watch can open it.
-    <a href="https://peterchabs.github.io/speakme/video.html">How it works</a></p>
+  <section class="card" id="get">
+    <div class="step"><span class="num">1</span> Join the testers group</div>
+    <p>SpeakMe is in testing on Google Play. Join with the Google account you use on your phone.</p>
+    <a class="btn wide" href="https://groups.google.com/g/speakme-testers">Join the testers group</a>
+    <div class="step" style="margin-top:18px"><span class="num">2</span> Become a tester</div>
+    <p>Open this on your Android phone and tap <b>Become a tester</b>.</p>
+    <a class="btn wide" href="https://play.google.com/apps/testing/io.github.peterchabs.voiceme">Become a tester</a>
+    <div class="step" style="margin-top:18px"><span class="num">3</span> Install it from Google Play</div>
+    <p>Install SpeakMe on your phone. Tap the arrow next to <b>Install</b> to put it on your watch too. Then open it on your phone to sign in.</p>
+    <a class="btn wide" href="https://play.google.com/store/apps/details?id=io.github.peterchabs.voiceme">Get it on Google Play</a>
+    <p class="hint">The Play link works once you've become a tester. Please stay in for 2 weeks: Google needs 12 testers for 14 days before SpeakMe can go public.</p>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">?</span> How it works</div>
+    <p>Say <b>"Hey Google, open SpeakMe"</b>, then something like <b>"Tell Weekend Crew I'm running 10 minutes late"</b>. It shows who it's for, counts down so you can cancel, then sends from your own GroupMe account.</p>
+    <a class="btn wide ghost" href="guide.html">Read the full guide</a>
+  </section>
+
+  <p class="fine"><b>Needs an Android phone.</b> SpeakMe signs in through its phone app, which isn't available for iPhone.</p>
+  <p class="fine"><b>Not affiliated with GroupMe or Microsoft.</b> SpeakMe is an independent, free app.
+    Your sign-in goes from the phone app to your watch locked with the watch's code, so only that watch can open it.<br>
+    <a href="guide.html">Guide</a> &middot; <a href="test.html">Join the test</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p>
 </main>
 
 <script>
 const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-const APK = "https://github.com/peterchabs/peterchabs.github.io/releases/latest/download/SpeakMe-phone.apk";
+const GET = "https://peterchabs.github.io/speakme/test.html"; // not installed yet: how to get it
 const $ = id => document.getElementById(id);
 const clean = s => (s || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
 const pretty = c => c.length > 5 ? c.slice(0, 5) + "-" + c.slice(5) : c;
@@ -151,15 +174,17 @@ function say(msg, bad) {
 }
 
 $("code").value = pretty(clean(location.hash.slice(1)));
+// Came from a watch's QR code: the sign-in comes first. Otherwise: what SpeakMe is and how to get it.
+if (!validCode(clean($("code").value))) document.body.classList.add("nocode");
 $("code").addEventListener("input", e => { e.target.value = pretty(clean(e.target.value).slice(0, 10)); });
 
-// Hands the code to the SpeakMe phone app (voiceme://watch?c=CODE). Not installed: Android starts the download instead.
+// Hands the code to the SpeakMe phone app (voiceme://watch?c=CODE). Not installed: Android opens the join-the-test page instead.
 $("open").addEventListener("click", () => {
   const code = clean($("code").value);
   if (!validCode(code)) { say("Enter the code from your watch first. It's the 10 letters and numbers it shows.", true); $("code").focus(); return; }
   say("");
   location.href = "intent://watch?c=" + code + "#Intent;scheme=voiceme;package=io.github.peterchabs.voiceme;S.browser_fallback_url="
-    + encodeURIComponent(APK) + ";end";
+    + encodeURIComponent(GET) + ";end";
 });
 </script>
 </body>

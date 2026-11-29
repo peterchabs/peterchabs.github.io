@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect your watch</title>
+<meta name="description" content="Sign your SpeakMe watch app in to your GroupMe account.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpeakMe">
+<meta property="og:description" content="Send GroupMe messages from your Galaxy Watch, just by talking.">
+<meta property="og:url" content="https://peterchabs.github.io/speakme/">
+<meta property="og:image" content="https://peterchabs.github.io/speakme/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Three Galaxy Watches showing SpeakMe listening, counting down, and sent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peterchabs.github.io/speakme/images/social-preview.png">
+<style>
+  /* The SpeakMe app's own colors (Palette.java), so this page looks like the app. */
+  :root {
+    --bg: #ffffff; --card: #f7fafc; --text: #1b1f24; --muted: #46515c; --line: #e4ebf1;
+    --accent: #00aff0; --accent-press: #0398d8; --accent-text: #ffffff; --badge: #eaf6fd;
+    --ok: #2e7d32; --bad: #c62828;
+    --field-text: #262626; --field-hint: #9aa7b0; --field-edge: #c5d3dc; --field-top: #e3ebf0; --field-mid: #f7fafc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a;
+      --badge: #0f2a38; --ok: #66bb6a; --bad: #ef5350;
+      --field-text: #f1f4f7; --field-hint: #7d8894; --field-edge: #3a444f; --field-top: #151a1f; --field-mid: #1b2127;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a;
+    --badge: #0f2a38; --ok: #66bb6a; --bad: #ef5350;
+    --field-text: #f1f4f7; --field-hint: #7d8894; --field-edge: #3a444f; --field-top: #151a1f; --field-mid: #1b2127;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 14px;
+    opacity: 0; transform: translateY(10px);
+    animation: rise .42s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .card:nth-of-type(2) { animation-delay: .07s; }
+  .card:nth-of-type(3) { animation-delay: .14s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .step { display: flex; gap: 10px; align-items: center; margin: 0 0 10px; font-weight: 650; }
+  .num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-text); font-size: 15px;
+  }
+  p { margin: 0 0 12px; }
+  ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  label { display: block; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+  input {
+    width: 100%; font: inherit; color: var(--field-text);
+    /* the app's sunken box: shaded at the top, blue outline when you tap into it */
+    background: linear-gradient(var(--field-top), var(--field-mid) 45%);
+    border: 1.5px solid var(--field-edge); border-radius: 12px; padding: 12px 14px;
+    transition: border-color .12s, transform .12s ease-out;
+  }
+  input::placeholder { color: var(--field-hint); }
+  input:active { transform: scale(.99); }
+  input:focus { outline: none; border: 2px solid var(--accent); padding: 11.5px 13.5px; }
+  #code { font: 600 24px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 3px; text-align: center; text-transform: uppercase; }
+  .row { display: flex; gap: 8px; }
+  .row input { flex: 1; min-width: 0; }
+  /* the app's pills: solid blue with bold white text; the others a quiet row with blue text */
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: 700 16px/1 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    border: 0; border-radius: 18px; padding: 14px 18px; cursor: pointer; text-decoration: none;
+    color: var(--accent-text); background: var(--accent);
+    transform: scale(1); transition: transform .16s ease-out, background-color .16s, opacity .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active, .btn:active { background: var(--accent-press); transform: scale(.96); transition-duration: .07s; }
+  button:disabled { opacity: .5; cursor: default; }
+  .wide { width: 100%; }
+  .ghost { background: var(--card); color: var(--accent); box-shadow: inset 0 0 0 1px var(--line); }
+  .ghost:active { background: var(--badge); box-shadow: inset 0 0 0 1px var(--accent); }
+  .small { padding: 12px 16px; font-size: 15px; }
+  .hint { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .or { text-align: center; color: var(--muted); font-size: 14px; margin: 14px 0; }
+  #status { min-height: 24px; margin-top: 12px; font-size: 15px; text-align: center; transition: opacity .2s; }
+  #status.bad { color: var(--bad); }
+  .done { text-align: center; padding: 26px 18px; }
+  .done svg { width: 84px; height: 84px; transform: scale(.6); opacity: 0; animation: pop .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+  .done path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .45s .25s ease-out forwards; }
+  @keyframes pop { to { transform: none; opacity: 1; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .hidden { display: none !important; }
+  .fine { font-size: 13px; color: var(--muted); text-align: center; margin-top: 22px; }
+  .fine a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; } .done path { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign in your watch</h1>
+  <p class="lead">SpeakMe signs in on your Android phone with GroupMe's own sign-in, then sends it to your watch.</p>
+
+  <section class="card">
+    <div class="step"><span class="num">1</span> The code on your watch</div>
+    <input id="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" maxlength="11" aria-label="Code from your watch">
+    <p class="hint">If you scanned the code on your watch, this is already filled in.</p>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">2</span> Get the SpeakMe phone app</div>
+    <p class="hint" style="margin-top:0">Already have it? Skip to step 3.</p>
+    <a id="get" class="btn wide ghost" href="https://github.com/peterchabs/peterchabs.github.io/releases/latest/download/SpeakMe-phone.apk">Download for Android</a>
+    <p class="hint">Open the downloaded file to install it. Your phone may ask you to allow installs from your browser first.</p>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">3</span> Sign in and send it to your watch</div>
+    <button id="open" class="wide" type="button">Open SpeakMe</button>
+    <p class="hint">Sign in with GroupMe the way you always do (Google, Microsoft, Apple, email or phone), then tap <b>Send to watch</b>. Your watch says hi to you by name a few seconds later.</p>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="fine"><b>Needs an Android phone.</b> SpeakMe's sign-in runs in its phone app, which isn't available for iPhone.</p>
+  <p class="fine"><b>Not affiliated with GroupMe or Microsoft.</b> SpeakMe is an independent, open-source project.
+    Your sign-in goes from the phone app to your watch locked with the watch's code, so only that watch can open it.
+    <a href="https://peterchabs.github.io/speakme/video.html">How it works</a></p>
+</main>
+
+<script>
+const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const APK = "https://github.com/peterchabs/peterchabs.github.io/releases/latest/download/SpeakMe-phone.apk";
+const $ = id => document.getElementById(id);
+const clean = s => (s || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+const pretty = c => c.length > 5 ? c.slice(0, 5) + "-" + c.slice(5) : c;
+const validCode = c => c.length === 10 && [...c].every(ch => ALPHABET.includes(ch));
+
+function say(msg, bad) {
+  const s = $("status");
+  s.textContent = msg; s.className = bad ? "bad" : "";
+}
+
+$("code").value = pretty(clean(location.hash.slice(1)));
+$("code").addEventListener("input", e => { e.target.value = pretty(clean(e.target.value).slice(0, 10)); });
+
+// Hands the code to the SpeakMe phone app (voiceme://watch?c=CODE). Not installed: Android starts the download instead.
+$("open").addEventListener("click", () => {
+  const code = clean($("code").value);
+  if (!validCode(code)) { say("Enter the code from your watch first. It's the 10 letters and numbers it shows.", true); $("code").focus(); return; }
+  say("");
+  location.href = "intent://watch?c=" + code + "#Intent;scheme=voiceme;package=io.github.peterchabs.voiceme;S.browser_fallback_url="
+    + encodeURIComponent(APK) + ";end";
+});
+</script>
+</body>
+</html>

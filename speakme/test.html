@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test SpeakMe</title>
+<meta name="description" content="How the SpeakMe app handles your information.">
+<meta name="referrer" content="no-referrer">
+<style>
+  /* The SpeakMe app's own colors (Palette.java), so this page looks like the app. */
+  :root {
+    --bg: #ffffff; --card: #f7fafc; --text: #1b1f24; --muted: #46515c; --line: #e4ebf1;
+    --accent: #00aff0; --accent-press: #0398d8; --accent-text: #ffffff; --badge: #eaf6fd;
+    --ok: #2e7d32; --bad: #c62828;
+    --field-text: #262626; --field-hint: #9aa7b0; --field-edge: #c5d3dc; --field-top: #e3ebf0; --field-mid: #f7fafc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a;
+      --badge: #0f2a38; --ok: #66bb6a; --bad: #ef5350;
+      --field-text: #f1f4f7; --field-hint: #7d8894; --field-edge: #3a444f; --field-top: #151a1f; --field-mid: #1b2127;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a;
+    --badge: #0f2a38; --ok: #66bb6a; --bad: #ef5350;
+    --field-text: #f1f4f7; --field-hint: #7d8894; --field-edge: #3a444f; --field-top: #151a1f; --field-mid: #1b2127;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 14px;
+    opacity: 0; transform: translateY(10px);
+    animation: rise .42s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .card:nth-of-type(2) { animation-delay: .07s; }
+  .card:nth-of-type(3) { animation-delay: .14s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  h2 { font-size: 18px; margin: 0 0 6px; }
+  p, li { color: var(--text); margin: 0 0 10px; }
+  ul { padding-left: 20px; margin: 0 0 6px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  a { color: var(--accent); }
+
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
+         display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .btn { display: inline-block; margin-top: 6px; padding: 12px 18px; border-radius: 14px; background: var(--accent);
+         color: var(--accent-text); text-decoration: none; font-weight: 600; }
+  .btn:active { background: var(--accent-press); }
+</style>
+</head>
+<body>
+<main>
+<h1>Test SpeakMe</h1>
+<p class="lead">SpeakMe lets you send and read GroupMe messages by talking to your Wear OS watch. Help test it before it's on Google Play for everyone. It's free.</p>
+
+<div class="card step"><div class="num">1</div><div>
+<h2>Join the testers group</h2>
+<p>Sign in with the Google account you use on your phone, then tap Join group.</p>
+<a class="btn" href="https://groups.google.com/g/speakme-testers">Join the group</a>
+</div></div>
+
+<div class="card step"><div class="num">2</div><div>
+<h2>Become a tester</h2>
+<p>Open this on your Android phone and tap Become a tester.</p>
+<a class="btn" href="https://play.google.com/apps/testing/io.github.peterchabs.voiceme">Become a tester</a>
+</div></div>
+
+<div class="card step"><div class="num">3</div><div>
+<h2>Install it</h2>
+<p>Install SpeakMe from the Play Store on your phone. Tap the arrow next to Install to also put it on your watch. Then open it on your phone to sign in to GroupMe and connect your watch.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=io.github.peterchabs.voiceme">Open in Play Store</a>
+</div></div>
+
+<div class="card"><h2>Please stay in for 2 weeks</h2>
+<p>Google needs at least 12 testers to stay opted in for 14 days before SpeakMe can go public. Keep it installed, and send feedback any time.</p>
+<p class="muted">Not affiliated with GroupMe or Microsoft. <a href="./privacy.html">Privacy</a></p></div>
+</main>
+</body>
+</html>

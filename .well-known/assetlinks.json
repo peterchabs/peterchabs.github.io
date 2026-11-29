@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.peterchabs.voiceme",
+      "sha256_cert_fingerprints": [
+        "61:94:19:F9:6E:EF:D0:FB:26:A4:FF:37:7E:20:94:6F:E3:62:43:74:D7:F4:CE:36:B9:9D:5E:2C:D3:95:A5:6D",
+        "8B:57:C1:BF:D1:B0:C0:85:94:C9:C8:8D:CC:F6:27:21:EF:91:B8:F4:A0:FF:3B:E6:25:FB:65:51:45:E6:66:94"
+      ]
+    }
+  }
+]

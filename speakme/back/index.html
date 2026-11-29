@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Back to SpeakMe</title>
+<style>
+  :root { --bg: #ffffff; --card: #f7fafc; --text: #1b1f24; --muted: #46515c; --line: #e4ebf1; --accent: #00aff0; --accent-press: #0398d8; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a; }
+  }
+  :root[data-theme="dark"] { --bg: #111417; --card: #1a1f25; --text: #f1f4f7; --muted: #a3aeb9; --line: #29313a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 56px 16px; text-align: center; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { color: var(--muted); margin: 0 0 22px; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 14px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .btn:active { background: var(--accent-press); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px;
+          opacity: 0; transform: translateY(8px); animation: rise .4s cubic-bezier(.2,.7,.2,1) .15s forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .small { font-size: 14px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+<div class="card" id="card">
+  <h1 id="title">Back to SpeakMe</h1>
+  <p id="msg">Tap below to finish signing in.</p>
+  <a class="btn" id="open" href="#">Open SpeakMe</a>
+  <p class="small" id="foot">Not affiliated with GroupMe or Microsoft.</p>
+</div>
+</main>
+<script>
+// GroupMe's sign-in sends the browser here with ?access_token=... The SpeakMe phone app owns this
+// address (an Android App Link), so normally the app opens before this page ever shows. If the
+// browser shows it anyway, the button hands the sign-in to the app. The token never leaves this
+// page except into SpeakMe, and it's taken out of the address bar right away.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var t = q.get('access_token') || '';
+  if (!/^[A-Za-z0-9]{20,100}$/.test(t)) {
+    document.getElementById('title').textContent = 'Nothing to sign in';
+    document.getElementById('msg').textContent = 'Open SpeakMe on your phone and tap Sign in with GroupMe.';
+    document.getElementById('open').style.display = 'none';
+    return;
+  }
+  // SpeakMe before 1.18.34 signed in inside the app and listens for the old address
+  if (/; wv\)/.test(navigator.userAgent)) {
+    location.replace('../?access_token=' + encodeURIComponent(t));
+    return;
+  }
+  var app = 'intent://oauth?access_token=' + encodeURIComponent(t) +
+            '#Intent;scheme=voiceme;package=io.github.peterchabs.voiceme;end';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var a = document.getElementById('open');
+  a.href = app;
+  location.href = app; // most browsers allow this right after a sign-in; the button is there if not
+})();
+</script>
+</body>
+</html>
